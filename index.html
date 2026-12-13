@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505"><title>Calculadora 3D | GRÁFICA 14</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img class="brand-logo" src="logo-grafica14.webp" alt="GRÁFICA 14 Comunicação Visual">
+    
+  </div>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">PRECIFICAÇÃO E ORÇAMENTOS</p>
+    <h1>Calcule seus custos.<br><span>Forme seu preço.</span></h1>
+    <p>Gerencie seus cadastros e calcule o preço das suas peças impressas em 3D.</p>
+  </section>
+
+  <nav class="tabs" aria-label="Módulos">
+    <button class="active" data-tab="impressao">01 Impressão</button>
+    <button data-tab="energia">02 Energia</button>
+    <button data-tab="maquina">03 Máquina e mão de obra</button>
+    <button data-tab="acabamento">04 Acabamentos</button>
+    <button data-tab="preco">05 Formação do preço</button>
+    <button data-tab="orcamento">06 Produtos do orçamento</button>
+    <button data-tab="cliente">07 Gerar PDF</button>
+  </nav>
+
+  <div class="workspace">
+    <div class="work-main">
+      <section class="panel" id="impressao">
+        <h2>1. Dados da impressão</h2>
+        <div class="grid">
+          <label>Material utilizado<select id="material"></select></label>
+          <label>Consumo de filamento (g)<input id="grams" type="number" min="0" step=".1" value="100"></label>
+        </div>
+        <div class="manager">
+          <h3>Cadastro de materiais</h3><p>Cadastre e mantenha seus filamentos e preços por quilo.</p>
+          <div class="form-row">
+            <label>Novo material<input id="newMaterialName" placeholder="Ex.: PETG azul"></label>
+            <label>Preço por kg (R$)<input id="newMaterialPrice" type="number" min="0" step=".01" placeholder="80,00"></label>
+            <button class="primary" id="addMaterial">Adicionar material</button>
+          </div><div id="materialList" class="item-list"></div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="energia">
+        <h2>2. Energia elétrica</h2><div class="grid">
+          <label>Potência média da impressora (W)<input id="watts" type="number" min="0" value="150"></label>
+          <label>Tempo de impressão (min)<input id="minutes" type="number" min="0" value="240"></label>
+          <label>Tarifa de energia (R$/kWh)<input id="tariff" type="number" min="0" step=".01" value="1"></label>
+        </div><p class="hint">A tarifa pode ser alterada conforme sua conta de energia.</p>
+      </section>
+
+      <section class="panel hidden" id="maquina">
+        <h2>3. Máquina e mão de obra</h2><div class="grid">
+          <label>Impressora em uso<select id="printer"></select></label>
+          <label>Valor da impressora (R$)<input id="printerValue" type="number" min="0" value="3500"></label>
+          <label>Vida útil econômica (horas)<input id="life" type="number" min="1" value="6000"></label>
+          <label>Mão de obra (min)<input id="laborMinutes" type="number" min="0" value="20"></label>
+          <label>Valor da mão de obra (R$/h)<input id="laborRate" type="number" min="0" step=".01" value="30"></label>
+        </div>
+        <div class="manager"><h3>Cadastro de impressoras</h3><p>Cadastre cada máquina com valor de aquisição e vida útil.</p>
+          <div class="form-row">
+            <label>Nome / modelo<input id="newPrinterName" placeholder="Ex.: Anycubic Kobra X"></label>
+            <label>Valor de aquisição (R$)<input id="newPrinterValue" type="number" min="0" placeholder="3500"></label>
+            <label>Vida útil (horas)<input id="newPrinterLife" type="number" min="1" placeholder="6000"></label>
+            <button class="primary" id="addPrinter">Adicionar impressora</button>
+          </div><div id="printerList" class="item-list"></div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="acabamento">
+        <h2>4. Acabamentos e outros custos</h2>
+        <p class="hint">Adicione quantos materiais de acabamento forem necessários ao produto atual. Cada item pode ter sua própria quantidade.</p>
+        <div class="grid">
+          <label>Material de acabamento<select id="finishSelect"></select></label>
+          <label>Quantidade utilizada<input id="finishUsed" type="number" min="0" step=".1" value="5"></label>
+        </div>
+        <button class="primary" id="addFinishToProduct" type="button">Adicionar acabamento a este produto</button>
+        <div id="activeFinishes" class="item-list"></div>
+        <div class="manager"><h3>Cadastro de materiais de acabamento</h3>
+          <p>Cadastre tintas, lixas, colas, embalagens e outros insumos, com preço e conteúdo da embalagem.</p>
+          <div class="form-row">
+            <label>Descrição<input id="newFinishName" placeholder="Ex.: Tinta acrílica"></label>
+            <label>Preço da embalagem (R$)<input id="newFinishPrice" type="number" min="0" step=".01" placeholder="15"></label>
+            <label>Conteúdo da embalagem<input id="newFinishPack" type="number" min=".01" step=".1" placeholder="100"></label>
+            <label>Unidade<input id="newFinishUnit" placeholder="ml, g, un."></label>
+            <button class="primary" id="addFinish">Cadastrar insumo</button>
+          </div><div id="finishList" class="item-list"></div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="preco">
+        <h2>5. Formação do preço</h2><div class="grid">
+          <label>Despesas fixas mensais (R$)<input id="fixed" type="number" min="0" value="300" readonly></label>
+          <label>Horas produtivas mensais<input id="productive" type="number" min="1" value="200"></label>
+          <label>Lucro desejado (%)<input id="profit" type="number" min="0" step=".1" value="40"></label>
+        </div>
+        <div class="manager"><h3>Despesas mensais</h3><p>O total é rateado automaticamente pelas horas produtivas.</p>
+          <div class="form-row">
+            <label>Descrição<input id="newExpenseName" placeholder="Ex.: Internet"></label>
+            <label>Valor mensal (R$)<input id="newExpenseValue" type="number" min="0" step=".01" placeholder="100"></label>
+            <button class="primary" id="addExpense">Adicionar despesa</button>
+          </div><div id="expenseList" class="item-list"></div>
+          <p class="total-line">Total mensal cadastrado: <strong id="expenseTotal">R$ 0,00</strong></p>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="orcamento">
+        <h2>6. Produtos do orçamento</h2>
+        <p class="hint">Preencha o cálculo do produto nas etapas anteriores. Aqui você informa nome, quantidade, prazo e imagens. É possível adicionar vários produtos diferentes à mesma proposta.</p>
+        <div class="grid">
+          <label>Nome do produto<input id="piece" placeholder="Ex.: Chaveiro personalizado" value="Peça personalizada"></label>
+          <label>Quantidade<input id="quantity" type="number" min="1" step="1" value="1"></label>
+          <label>Como informar o custo<select id="priceMode"><option value="unit">Por unidade</option><option value="lot">Por lote (custo total)</option></select></label>
+          <label>Prazo de produção<input id="deadline" placeholder="Ex.: 5 dias úteis"></label>
+          <label>Imagens de referência<input id="images" type="file" accept="image/*" multiple></label>
+        </div>
+        <div id="previews" class="previews"></div>
+        <div class="product-current">
+          <div><small>PREÇO UNITÁRIO SUGERIDO</small><strong id="productUnit">R$ 0,00</strong></div>
+          <div><small>TOTAL DESTE PRODUTO</small><strong id="productTotal">R$ 0,00</strong></div>
+        </div>
+        <button class="primary" id="addProduct" type="button">Adicionar produto ao orçamento</button>
+        <div class="manager"><h3>Produtos adicionados</h3><div id="productList" class="item-list"></div></div>
+      </section>
+
+      <section class="panel hidden" id="cliente">
+        <h2>7. Orçamento para o cliente</h2>
+        <div class="grid">
+          <label>Nome do cliente<input id="client" placeholder="Nome do cliente"></label>
+          <label>Telefone / WhatsApp<input id="phone" placeholder="(92) 99999-9999"></label>
+          <label>E-mail<input id="email" type="email" placeholder="cliente@email.com"></label>
+          <label>Forma de pagamento<select id="payment"><option value="0">Pix</option><option value="0">Dinheiro</option><option value="6">Cartão (acréscimo de 6% — PagBank)</option></select></label>
+        </div>
+        <label>Observações<textarea id="notes" rows="3" placeholder="Observações do orçamento"></textarea></label>
+        <div class="quote" id="quote"></div>
+        <button class="primary" id="print" type="button">Imprimir / salvar orçamento em PDF</button>
+        <p class="hint">A proposta não mostra custos internos nem margem de lucro. Validade de 7 dias e entrada de 50% para início da produção.</p>
+      </section>
+    </div>
+
+    <aside class="summary">
+      <h2>Resumo do cálculo</h2>
+      <p class="summary-sub">Atualizado conforme você preenche o produto atual.</p>
+      <div class="summary-row"><span>Filamento</span><strong id="sumFilament">R$ 0,00</strong></div>
+      <div class="summary-row"><span>Energia</span><strong id="sumEnergy">R$ 0,00</strong></div>
+      <div class="summary-row"><span>Depreciação</span><strong id="sumDepreciation">R$ 0,00</strong></div>
+      <div class="summary-row"><span>Mão de obra</span><strong id="sumLabor">R$ 0,00</strong></div>
+      <div class="summary-row"><span>Acabamentos</span><strong id="sumFinishes">R$ 0,00</strong></div>
+      <div class="summary-row"><span>Rateio fixo</span><strong id="sumOverhead">R$ 0,00</strong></div>
+      <div class="summary-row total"><span>Custo total</span><strong id="cost">R$ 0,00</strong></div>
+      <div class="summary-row suggested"><span>Preço sugerido / un.</span><strong id="sale">R$ 0,00</strong></div>
+      <div class="summary-row"><span>Quantidade</span><strong id="sumQty">1</strong></div>
+      <div class="summary-row"><span>Total do produto</span><strong id="sumProductTotal">R$ 0,00</strong></div>
+      <p class="save-note" id="saveNote">Salvo neste navegador.</p>
+    </aside>
+  </div>
+</main>
+<section id="printDocument" aria-hidden="true"></section>
+<script src="app.js"></script>
+</body></html>
