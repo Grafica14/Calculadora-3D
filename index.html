@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>Calculadora 3D | GRÁFICA 14</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">14</span><div><strong>CALCULADORA 3D</strong><small>GRÁFICA 14 · COMUNICAÇÃO VISUAL</small></div></div>
+</header>
+<main>
+  <section class="intro"><p class="eyebrow">PRECIFICAÇÃO E ORÇAMENTOS</p><h1>Calcule seus custos.<br><span>Forme seu preço.</span></h1><p>Uma primeira versão de trabalho para organizar os custos de impressão 3D.</p></section>
+  <nav class="tabs" aria-label="Módulos">
+    <button class="active" data-tab="impressao">01 Impressão</button><button data-tab="energia">02 Energia</button><button data-tab="maquina">03 Máquina e mão de obra</button><button data-tab="acabamento">04 Acabamentos</button><button data-tab="preco">05 Formação do preço</button><button data-tab="orcamento">06 Dados do orçamento</button><button data-tab="cliente">07 Orçamento ao cliente</button>
+  </nav>
+  <section class="panel" id="impressao">
+    <h2>Dados da impressão</h2><div class="grid">
+      <label>Material<select id="material"><option value="80">PETG — R$ 80/kg</option><option value="100">PLA Silk — R$ 100/kg</option></select></label>
+      <label>Consumo de filamento (g)<input id="grams" type="number" min="0" value="100"></label>
+    </div><p class="hint">O custo é calculado proporcionalmente ao peso utilizado.</p>
+  </section>
+  <section class="panel hidden" id="energia">
+    <h2>Energia elétrica</h2><div class="grid">
+      <label>Potência média (W)<input id="watts" type="number" value="150"></label>
+      <label>Tempo de impressão (min)<input id="minutes" type="number" value="240"></label>
+      <label>Tarifa (R$/kWh)<input id="tariff" type="number" step=".01" value="1.00"></label>
+    </div>
+  </section>
+  <section class="panel hidden" id="maquina">
+    <h2>Máquina e mão de obra</h2><div class="grid">
+      <label>Valor da impressora (R$)<input id="printerValue" type="number" value="3500"></label>
+      <label>Vida útil econômica (horas)<input id="life" type="number" value="6000"></label>
+      <label>Mão de obra (min)<input id="laborMinutes" type="number" value="20"></label>
+      <label>Valor da mão de obra (R$/h)<input id="laborRate" type="number" value="30"></label>
+    </div><p class="hint">Impressora inicial: Anycubic Cobra X. Depreciação calculada por hora de impressão.</p>
+  </section>
+  <section class="panel hidden" id="acabamento">
+    <h2>Acabamentos e outros custos</h2><div class="grid">
+      <label>Material de acabamento<input id="finishName" value="Tinta acrílica"></label>
+      <label>Preço da embalagem (R$)<input id="finishPrice" type="number" value="15"></label>
+      <label>Conteúdo da embalagem (ml)<input id="finishPack" type="number" value="100"></label>
+      <label>Quantidade utilizada (ml)<input id="finishUsed" type="number" value="5"></label>
+    </div>
+  </section>
+  <section class="panel hidden" id="preco">
+    <h2>Formação do preço</h2><div class="grid">
+      <label>Despesas fixas mensais (R$)<input id="fixed" type="number" value="300"></label>
+      <label>Horas produtivas mensais<input id="productive" type="number" value="200"></label>
+      <label>Lucro (%)<input id="profit" type="number" value="40"></label>
+    </div><p class="hint">As despesas fixas são rateadas pelas horas produtivas. Cadastros editáveis serão ampliados na próxima etapa.</p>
+  </section>
+  <section class="panel hidden" id="orcamento">
+    <h2>Dados do orçamento</h2><div class="grid">
+      <label>Nome da peça<input id="piece" value="Peça personalizada"></label>
+      <label>Quantidade<input id="quantity" type="number" min="1" value="1"></label>
+    </div>
+  </section>
+  <section class="panel hidden" id="cliente">
+    <h2>Orçamento para o cliente</h2><div class="grid">
+      <label>Nome do cliente<input id="client" placeholder="Nome do cliente"></label>
+      <label>WhatsApp<input id="phone" placeholder="(92) 99999-9999"></label>
+      <label>Prazo de produção<input id="deadline" placeholder="Ex.: 5 dias úteis"></label>
+      <label>Pagamento<select id="payment"><option value="0">Pix</option><option value="0">Dinheiro</option><option value="6">Cartão (acréscimo de 6% — PagBank)</option></select></label>
+    </div>
+    <label>Observações<textarea id="notes" rows="3" placeholder="Observações do pedido"></textarea></label>
+    <div class="quote" id="quote"></div>
+    <button class="primary" id="print">Imprimir / salvar orçamento em PDF</button>
+  </section>
+  <aside class="result"><div><small>CUSTO ESTIMADO</small><strong id="cost">R$ 0,00</strong></div><div><small>PREÇO SUGERIDO</small><strong id="sale">R$ 0,00</strong></div></aside>
+  <p class="disclaimer">Versão inicial de demonstração. Os dados ficam neste navegador; ainda não há banco de dados na nuvem, login, histórico compartilhado nem armazenamento de imagens.</p>
+</main>
+<script src="app.js"></script>
+</body></html>
